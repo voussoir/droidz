@@ -47,8 +47,6 @@ CREATE INDEX IF NOT EXISTS index_sticks_id ON sticks(id);
 COMMIT;
 '''
 
-SQL_COLUMNS = sqlhelpers.extract_table_column_map(DB_INIT)
-
 sql = sqlite3.connect('sticks.db')
 sql.executescript(DB_INIT)
 
@@ -90,7 +88,6 @@ def insert_id(id, commit=True):
     existing = cur.fetchone()
     if not existing:
         data = {'id': id}
-        columns = SQL_COLUMNS['sticks']
         (qmarks, bindings) = sqlhelpers.insert_filler(data)
 
         query = f'INSERT INTO sticks {qmarks}'
